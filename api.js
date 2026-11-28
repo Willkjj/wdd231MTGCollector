@@ -22,7 +22,7 @@ export async function searchCards(state, $, cardMarkup) {
     $("search-message").textContent =
       "Enter a card name or search term to explore the Scryfall database.";
     $("search-results").innerHTML = "";
-    return;
+    return { status: "invalid" };
   }
 
   state.isShowingFeatured = false;
@@ -37,13 +37,21 @@ export async function searchCards(state, $, cardMarkup) {
     const data = await response.json();
 
     if (!response.ok) {
+      if (response.status === 404 && data.object === "error") {
+        if (requestId !== state.searchRequestId) return { status: "stale" };
+        state.searchResults = [];
+        $("search-message").textContent =
+          data.details || "No cards matched that search.";
+        $("search-results").innerHTML = "";
+        return { status: "empty", totalCards: 0 };
+      }
       if (data.object === "error") {
         throw new Error(data.details || "No cards matched that search.");
       }
       throw new Error("Scryfall could not complete the search. Please try again.");
     }
 
-    if (requestId !== state.searchRequestId) return;
+    if (requestId !== state.searchRequestId) return { status: "stale" };
     state.searchResults = data.data || [];
     $("search-message").textContent =
       `${data.total_cards.toLocaleString()} printing` +
@@ -51,12 +59,17 @@ export async function searchCards(state, $, cardMarkup) {
       `${data.has_more ? " · Showing first 20" : ""}.`;
     $("search-results").innerHTML =
       state.searchResults.slice(0, 20).map(card => cardMarkup(card)).join("");
+    return {
+      status: data.total_cards === 0 ? "empty" : "success",
+      totalCards: data.total_cards
+    };
   } catch (error) {
-    if (requestId !== state.searchRequestId) return;
+    if (requestId !== state.searchRequestId) return { status: "stale" };
     const message = error instanceof Error ? error.message : String(error);
     $("search-message").textContent = message.includes("Failed to fetch")
       ? "Could not connect to Scryfall. Check your internet connection and try again."
       : message;
+    return { status: "error" };
   }
 }
 

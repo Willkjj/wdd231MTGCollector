@@ -25,7 +25,8 @@ const state = {
   featuredLoading: false,
   isShowingFeatured: false,
   pendingDeleteDeckId: null,
-  toastTimer: null
+  toastTimer: null,
+  searchCompleteTimer: null
 };
 
 // Short helper for finding page elements by their HTML id.
@@ -39,6 +40,19 @@ function showToast(message) {
   toast.classList.add("show");
   clearTimeout(state.toastTimer);
   state.toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function showSearchComplete(totalCards) {
+  const dialog = $("search-complete-dialog");
+  $("search-complete-message").textContent = totalCards
+    ? `${totalCards.toLocaleString()} ${totalCards === 1 ? "printing" : "printings"} found.`
+    : "No cards matched this search. Try another name or filter.";
+
+  if (!dialog.open) dialog.showModal();
+  clearTimeout(state.searchCompleteTimer);
+  state.searchCompleteTimer = setTimeout(() => {
+    if (dialog.open) dialog.close();
+  }, 1000);
 }
 
 // Recalculate collection totals and put them in the counters around the page.
@@ -192,9 +206,12 @@ document.addEventListener("click", event => {
 });
 
 // Search on submit; changing any search filter reruns the current query.
-$("search-form").addEventListener("submit", event => {
+$("search-form").addEventListener("submit", async event => {
   event.preventDefault();
-  searchCards(state, $, card => cardMarkup(card, state));
+  const result = await searchCards(state, $, card => cardMarkup(card, state));
+  if (result.status === "success" || result.status === "empty") {
+    showSearchComplete(result.totalCards);
+  }
 });
 ["search-color", "search-rarity", "search-type"].forEach(id => {
   $(id).addEventListener("change", () => {
@@ -215,6 +232,14 @@ $("close-deck-dialog").addEventListener("click", () => $("deck-dialog").close())
 $("cancel-deck").addEventListener("click", () => $("deck-dialog").close());
 $("close-delete-deck-dialog").addEventListener("click", () => $("delete-deck-dialog").close());
 $("cancel-delete-deck").addEventListener("click", () => $("delete-deck-dialog").close());
+$("close-search-complete-dialog").addEventListener("click", () =>
+  $("search-complete-dialog").close()
+);
+$("search-complete-dialog").addEventListener("close", () => {
+  if ($("search-complete-dialog").open) return;
+  clearTimeout(state.searchCompleteTimer);
+  state.searchCompleteTimer = null;
+});
 $("delete-deck-dialog").addEventListener("close", () => {
   // Clear the pending target whether the dialog was canceled or confirmed.
   state.pendingDeleteDeckId = null;
