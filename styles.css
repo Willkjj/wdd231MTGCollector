@@ -280,7 +280,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 .view {
   display: none;
-  animation: fadeIn .25s ease
+  animation: fadeIn 1s ease-out
 }
 
 .view.active {
@@ -614,6 +614,50 @@ h1,h2,p {
   position: relative
 }
 
+#search-results .card-result {
+  animation: cardReveal .28s ease-out both
+}
+
+#search-results .card-result:nth-child(2) {
+  animation-delay: 35ms
+}
+
+#search-results .card-result:nth-child(3) {
+  animation-delay: 70ms
+}
+
+#search-results .card-result:nth-child(4) {
+  animation-delay: 105ms
+}
+
+#search-results .card-result:nth-child(5) {
+  animation-delay: 140ms
+}
+
+#search-results .card-result:nth-child(6) {
+  animation-delay: 175ms
+}
+
+#search-results .card-result:nth-child(7) {
+  animation-delay: 210ms
+}
+
+#search-results .card-result:nth-child(8) {
+  animation-delay: 245ms
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(7px)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+
 .card-image-wrap {
   position: relative;
   border-radius: 10px;
@@ -625,9 +669,11 @@ h1,h2,p {
   transition: transform .2s,border-color .2s
 }
 
-.card-result:hover .card-image-wrap {
+.card-result:hover .card-image-wrap,
+.card-result:focus-within .card-image-wrap {
   transform: translateY(-3px);
-  border-color: #819d5d
+  border-color: #a9c77a;
+  box-shadow: 0 12px 26px #91b75b2e
 }
 
 .card-image {
@@ -692,7 +738,8 @@ h1,h2,p {
   color: #c9d8bb;
   border-radius: 6px;
   padding: 7px 8px;
-  font-size: 10px
+  font-size: 10px;
+  transition: transform .12s ease,background-color .18s ease,border-color .18s ease,color .18s ease
 }
 
 .add-button {
@@ -705,6 +752,10 @@ h1,h2,p {
 
 .add-button:hover {
   background: #c9e99b
+}
+
+.qty-button:active,.add-button:active,.remove-button:active {
+  transform: scale(.96)
 }
 
 .qty-button:hover,.remove-button:hover {
@@ -1090,12 +1141,26 @@ h1,h2,p {
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
-  transition: .22s
+  transition: opacity .22s ease,transform .22s ease,box-shadow .22s ease
 }
 
 .toast.show {
   opacity: 1;
-  transform: none
+  transform: none;
+  box-shadow: 0 10px 30px #0004,0 0 22px #b6d87b35;
+  animation: toastArrive .24s ease-out both
+}
+
+@keyframes toastArrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.98)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1)
+  }
 }
 
 footer {
@@ -1118,8 +1183,22 @@ footer span:first-child {
   .ring-one,
   .ring-two,
   .art-sigil,
-  .search-complete-modal[open] {
+  .search-complete-modal[open],
+  .view,
+  #search-results .card-result,
+  .toast.show {
     animation: none
+  }
+
+  .nav-item,
+  .mobile-nav-chevron,
+  .card-image-wrap,
+  .btn,
+  .qty-button,
+  .add-button,
+  .remove-button,
+  .toast {
+    transition: none
   }
 
   .ring-one {
