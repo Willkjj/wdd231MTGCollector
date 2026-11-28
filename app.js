@@ -32,6 +32,15 @@ const state = {
 // Short helper for finding page elements by their HTML id.
 const $ = id => document.getElementById(id);
 const validViews = new Set(["search", "library", "decks"]);
+const workspaceMenu = $("workspace-menu");
+const mobileViewport = window.matchMedia("(max-width: 650px)");
+
+function syncWorkspaceMenu() {
+  workspaceMenu.open = !mobileViewport.matches;
+}
+
+syncWorkspaceMenu();
+mobileViewport.addEventListener("change", syncWorkspaceMenu);
 
 // Show a brief status message, replacing any toast that is already visible.
 function showToast(message) {
@@ -116,6 +125,7 @@ function writeRoute(view) {
 function switchView(view, { updateUrl = true } = {}) {
   if (!validViews.has(view)) view = "search";
   if (updateUrl) writeRoute(view);
+  workspaceMenu.open = !mobileViewport.matches;
 
   document.querySelectorAll(".view").forEach(element => {
     element.classList.toggle("active", element.id === `view-${view}`);
@@ -145,6 +155,14 @@ function switchView(view, { updateUrl = true } = {}) {
 document.addEventListener("click", event => {
   const target = event.target;
   if (!(target instanceof Element)) return;
+
+  if (
+    mobileViewport.matches &&
+    workspaceMenu.open &&
+    !workspaceMenu.contains(target)
+  ) {
+    workspaceMenu.open = false;
+  }
 
   const nav = target.closest("[data-view]");
   if (nav) {
