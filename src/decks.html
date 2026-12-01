@@ -6,107 +6,47 @@
     <link rel="stylesheet" href="css/decks.css">
     <title>Decks</title>
     <script type="module" src="js/main.js" defer> </script>
+    <script type="module" src="js/decks.js" defer> </script>
 </head>
 <body>
     <aside class="sidebar">
     </aside>
     <main>
-        <div class="top-box">
-            <h1>Deck Builder</h1>
-            <p>Look at your decks here!</p>
-        </div>
-        <div id="decks-list">
-            <article class="test deck">
-                <div class="top-row">
-                    <p class="format-marker">FORMAT</p>
-                    <button class="delete-deck">X</button>
-                </div>
-                <h2 class="deck-name">Test Deck</h2>
-                <p class="description">Test Deck descirption</p>
-                <div class="card-counts">
-                    <div class="deck-card-count">
-                        <strong>0</strong>
-                        <p>CARDS IN DECK</p>
-                    </div>
-                    <div class="library-card-count">
-                        <strong>0</strong>
-                        <p>AVAILABLE IN LIBRARY</p>
-                    </div>
-                </div>
-            </article>
-            <article class="test deck">
-                <div class="top-row">
-                    <p class="format-marker">FORMAT</p>
-                    <button class="delete-deck">X</button>
-                </div>
-                <h2 class="deck-name">Test Deck</h2>
-                <p class="description">Test Deck descirption</p>
-                <div class="card-counts">
-                    <div class="deck-card-count">
-                        <strong>0</strong>
-                        <p>CARDS IN DECK</p>
-                    </div>
-                    <div class="library-card-count">
-                        <strong>0</strong>
-                        <p>AVAILABLE IN LIBRARY</p>
-                    </div>
-                </div>
-            </article>
-            <article class="test deck">
-                <div class="top-row">
-                    <p class="format-marker">FORMAT</p>
-                    <button class="delete-deck">X</button>
-                </div>
-                <h2 class="deck-name">Test Deck</h2>
-                <p class="description">Test Deck descirption</p>
-                <div class="card-counts">
-                    <div class="deck-card-count">
-                        <strong>0</strong>
-                        <p>CARDS IN DECK</p>
-                    </div>
-                    <div class="library-card-count">
-                        <strong>0</strong>
-                        <p>AVAILABLE IN LIBRARY</p>
-                    </div>
-                </div>
-            </article>
-            <article class="test deck">
-                <div class="top-row">
-                    <p class="format-marker">FORMAT</p>
-                    <button class="delete-deck">X</button>
-                </div>
-                <h2 class="deck-name">Test Deck</h2>
-                <p class="description">Test Deck descirption</p>
-                <div class="card-counts">
-                    <div class="deck-card-count">
-                        <strong>0</strong>
-                        <p>CARDS IN DECK</p>
-                    </div>
-                    <div class="library-card-count">
-                        <strong>0</strong>
-                        <p>AVAILABLE IN LIBRARY</p>
-                    </div>
-                </div>
-            </article>
-            <article class="test deck">
-                <div class="top-row">
-                    <p class="format-marker">FORMAT</p>
-                    <button class="delete-deck">X</button>
-                </div>
-                <h2 class="deck-name">Test Deck</h2>
-                <p class="description">Test Deck descirption</p>
-                <div class="card-counts">
-                    <div class="deck-card-count">
-                        <strong>0</strong>
-                        <p>CARDS IN DECK</p>
-                    </div>
-                    <div class="library-card-count">
-                        <strong>0</strong>
-                        <p>AVAILABLE IN LIBRARY</p>
-                    </div>
-                </div>
-            </article>
 
+        <div class="top-box">
+            <div>
+                <h1>Deck List</h1>
+                <p>Look at your decks here!</p>
+            </div>
+            <div id="add-deck-btn-div">
+                <button id="add-deck-btn">New Deck</button>
+            </div>
+
+        </div>
+        <div id="modal-fuzz" class="visually-hidden">
+            <div class="modal visually-hidden">
+                <div>
+                    <label for="name">Name</label>
+                    <input type="text" name="name" id="name-input">
+                </div>
+                <div>
+                    <label for="format">Format</label>
+                    <input type="text" name="format" id="format-input">
+                </div>
+
+                <label for="description">Description</label>
+                <textarea name="description" id="description-input"></textarea>
+
+                <div id="close-modal-box">
+                    <button id="accept">Accept</button>
+                    <button id="cancel">Cancel</button>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div id="decks-list">
         </div>
     </main>
 </body>

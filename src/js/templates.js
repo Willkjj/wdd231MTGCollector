@@ -22,3 +22,28 @@ export function cardTemplate(card) {
     </article>`
 
 }
+
+export function deckTemplate(deck) {
+    return `
+    <article class="deck" id="${deck.id}">
+        <a href="deckBuilder.html?id=${deck.id}">
+            <div class="top-row">
+                <p class="format-marker">${deck.format}</p>
+                <button class="delete-deck" data-action="delete">X</button>
+            </div>
+            <h2 class="deck-name">${deck.name}</h2>
+            <p class="description">${deck.description}</p>
+            <div class="card-counts">
+                <div class="deck-card-count">
+                    <strong>${deck.cardCount}</strong>
+                    <p>CARDS IN DECK</p>
+                </div>
+                <div class="library-card-count">
+                    <strong>${deck.libraryCardCount}</strong>
+                    <p>AVAILABLE IN LIBRARY</p>
+                </div>
+            </div>
+        </a>
+    </article>
+    `
+}

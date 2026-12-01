@@ -1,25 +1,9 @@
 import { searchCardFuzzy, searchAutoComplete } from "./api.js";
 import { autocompleteResults, cardTemplate } from "./templates.js";
 
-let decks = []
-let cardList = []
+import { cardList, saveCardsLocalStorage, getCardsLocalStorage, addCard } from "./state.js";
 
-function saveCardsLocalStorage() {
-    localStorage.setItem("cardList", JSON.stringify(cardList))
-}
 
-function getCardsLocalStorage() {
-    try {
-        cardList = JSON.parse(localStorage.getItem("cardList"))
-    } catch (error) {
-        console.error(error)
-        cardList = []
-    }
-
-    if (!cardList) {
-        cardList = []
-    }
-}
 
 function renderCard() {
     const library = document.querySelector(".card-box")
@@ -30,17 +14,9 @@ function renderCard() {
 }
 
 export function addCardToLibrary(card) {
-    const existing = cardList.find(item => item.id === card.id);
+    addCard(card)
 
-    if (existing) {
-        existing.quantity += 1;
-    } else {
-        card.quantity = 1
-        cardList.push(card);
-    }
     renderCard()
-    saveCardsLocalStorage()
-
 }
 
 async function renderAddCard(){
