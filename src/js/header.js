@@ -12,7 +12,6 @@ export function createHeader() {
                 <a class="nav-item active" href="discover.html" aria-current="page"><span aria-hidden="true">⌕</span> Discover cards</a>
                 <a class="nav-item" href="library.html"><span aria-hidden="true">▤</span> My library</a>
                 <a class="nav-item" href="decks.html"><span aria-hidden="true">▦</span> Deck List</a>
-                <a class="nav-item" href="deckBuilder.html"><span aria-hidden="true">✦</span> Deck Builder</a>
             </nav>
         </div>
         <div class="sidebar-bottom">

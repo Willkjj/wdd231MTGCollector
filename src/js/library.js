@@ -23,7 +23,10 @@ async function renderAddCard(){
     const button = document.querySelector("#add-cards-btn")
 
     button.addEventListener("click", async () => {
+        if (!document.querySelector("#dropdown-results").firstElementChild) { return }
+
         const query = document.querySelector("#dropdown-results").firstElementChild.textContent
+
 
         const card = await searchCardFuzzy(query)
 
