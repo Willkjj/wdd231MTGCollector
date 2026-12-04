@@ -1,34 +1,55 @@
 import { deckTemplate } from "./templates.js";
-import { decks, addDeck, getDecksLocalStorage } from "./state.js"
+import { decks, addDeck, getDecksLocalStorage, setDecksList, saveCardsLocalStorage, saveDecksLocalStorage } from "./state.js"
 
-//TODO: when delete deck button is pressed, delete deck % stop propagation to deckbuilder page
+//TODO: when delete deck button is pressed, delete deck & stop propagation to deckbuilder page
 
-function renderDecks(){
+function renderDecks() {
     const deckBox = document.querySelector("#decks-list")
 
     const html = decks.map(deckTemplate).join("")
 
     deckBox.innerHTML = html
+
 }
 
-function addDeckToDecks(){
+function renderDeleteBtn() {
+    const btns = document.querySelectorAll(".delete-deck")
+
+    btns.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            const article = btn.closest("article.deck")
+            const deckID = article.id
+
+            e.preventDefault()
+            e.stopPropagation()
+
+            const newDecks = decks.filter((deck) => deck.id !== deckID)
+            setDecksList(newDecks)
+            saveDecksLocalStorage()
+            renderDecks()
+
+        })
+    })
+}
+
+function addDeckToDecks() {
     const name = document.querySelector("#name-input").value
     const format = document.querySelector("#format-input").value
     const description = document.querySelector("#description-input").value
     const uuid = crypto.randomUUID()
 
     const newdeck = {
-        id : uuid,
-        name : name,
-        format : format,
-        description : description,
-        cardCount : 0,
-        libraryCardCount : 0,
-        cards : []
+        id: uuid,
+        name: name,
+        format: format,
+        description: description,
+        cardCount: 0,
+        libraryCardCount: 0,
+        cards: []
 
     }
-    
-    if (name == "" && format == "" && description == "") {return}    
+
+    if (name == "" && format == "" && description == "") { return }
     addDeck(newdeck)
 
 }
@@ -37,7 +58,7 @@ function handleNewDeckBtnClick() {
     const button = document.querySelector("button#add-deck-btn")
     const modal = document.querySelector(".modal")
     const modalFuzz = document.querySelector("#modal-fuzz")
-    
+
     button.addEventListener("click", () => {
         modal.classList.remove("visually-hidden")
         modalFuzz.classList.remove("visually-hidden")
@@ -49,11 +70,11 @@ function handleCloseModal() {
     handleCloseButtonClick()
 }
 
-function handleAcceptClick(){
+function handleAcceptClick() {
     const acceptBtn = document.querySelector("#accept")
     const modal = document.querySelector(".modal")
     const modalFuzz = document.querySelector("#modal-fuzz")
-    
+
     acceptBtn.addEventListener("click", () => {
         modal.classList.add("visually-hidden")
         modalFuzz.classList.add("visually-hidden")
@@ -64,7 +85,7 @@ function handleAcceptClick(){
 
     })
 }
-function handleCloseButtonClick(){
+function handleCloseButtonClick() {
     const cancelBtn = document.querySelector("#cancel")
     const modal = document.querySelector(".modal")
     const modalFuzz = document.querySelector("#modal-fuzz")
@@ -93,10 +114,9 @@ function handleModalFuzzClick() {
         e.stopPropagation()
     })
 
-    
+
 
 }
-
 function clearModalInputs() {
     const nameInput = document.querySelector("#name-input")
     const formatInput = document.querySelector("#format-input")
@@ -108,16 +128,20 @@ function clearModalInputs() {
 
 }
 
+
+
 function renderModal() {
     handleNewDeckBtnClick()
     handleCloseModal()
     handleModalFuzzClick()
 }
 
-function init(){
+function init() {
     getDecksLocalStorage()
     renderModal()
     renderDecks()
+    renderDeleteBtn()
+
 }
 
 init()

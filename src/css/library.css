@@ -192,6 +192,22 @@
         transform: translateY(-3px);
         border-color: #819d5d;
     }
+
+    .deck-select-box {
+        display: flex;
+        justify-content: center;
+        margin: 5%;
+
+
+
+        select {
+            background-color: #233123;
+            color: #c9d8bb;
+            padding: 6px 8px;
+            border: 1px solid #40523b;
+            border-radius: 8px;
+        }
+    }
 }
 
 @media screen and (min-width: 600px){

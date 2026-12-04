@@ -108,6 +108,8 @@
         letter-spacing: .13em;
         color: var(--green);
         font-family: 'DM Mono', monospace;
+        text-transform: capitalize;
+
     }
 
     .delete-deck {
@@ -132,6 +134,9 @@
         color: var(--olive);
         font-size: 11px;
         line-height: 1.6;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-height: 10em;
     }
 
     .card-counts{

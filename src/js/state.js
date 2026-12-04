@@ -35,6 +35,10 @@ export function getDecksLocalStorage() {
         decks = []
     }
 }
+export function setDecksList(newList){
+    decks = newList
+
+}
 
 export function saveCardsLocalStorage() {
     localStorage.setItem("cardList", JSON.stringify(cardList))
@@ -52,3 +56,13 @@ export function getCardsLocalStorage() {
         cardList = []
     }
 }
+export function setCardsList(newList){
+    cardList = newList
+}
+
+function init() {
+    getCardsLocalStorage()
+    getDecksLocalStorage()
+}
+
+init()
