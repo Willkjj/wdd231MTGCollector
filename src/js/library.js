@@ -82,6 +82,9 @@ function renderAutoCompleteResultsClick() {
             addCardToLibrary(card)
 
             resultsBox.value = ""
+            document.querySelector("#add-cards-input").value = ""
+            console.log(document.querySelector("#add-cards-input").value)
+
             resultsBox.classList.add("hide")
     })
 }
