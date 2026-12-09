@@ -65,6 +65,7 @@ function renderCardActions(deck) {
         
                 break
             case "delete" :
+                deck.cardCount -= card.quantity
                 deck.cards = deck.cards.filter(
                     (item) => item.id !== cardID
                 );                

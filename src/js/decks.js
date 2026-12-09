@@ -10,6 +10,8 @@ function renderDecks() {
 
     deckBox.innerHTML = html
 
+    renderDeleteBtn()
+
 }
 
 function renderDeleteBtn() {
@@ -19,6 +21,7 @@ function renderDeleteBtn() {
         btn.addEventListener("click", (e) => {
             const article = btn.closest("article.deck")
             const deckID = article.id
+
 
             e.preventDefault()
             e.stopPropagation()
@@ -140,7 +143,6 @@ function init() {
     getDecksLocalStorage()
     renderModal()
     renderDecks()
-    renderDeleteBtn()
 
 }
 

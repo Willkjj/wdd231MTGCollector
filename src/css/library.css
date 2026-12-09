@@ -10,7 +10,8 @@
     flex-direction: column;
     align-items: stretch;
     gap: 20px;
-    margin: 0;
+    margin: 5%;
+    margin-bottom: 0%;
 
     h1 {
         color: var(--text);
@@ -28,6 +29,7 @@
         justify-content: center;
         width: min(100%, 560px);
         gap: 10px;
+        
     }
 
     input {
@@ -97,7 +99,7 @@
 
 .search-bar {
     margin: 5%;
-    display: flex;
+    display: none;
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
