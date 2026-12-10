@@ -2,6 +2,7 @@ import { searchCardFuzzy, searchAutoComplete } from "./api.js";
 import { autocompleteResults, cardTemplate } from "./templates.js";
 
 import { cardList, decks, saveCardsLocalStorage, getCardsLocalStorage, addCard, setCardsList, getDecksLocalStorage, saveDecksLocalStorage } from "./state.js";
+import { createHeader } from "./header.js";
 
 //TODO: when card quantity is 0 or less, remove it from the library. 
 //TODO: the delete button should set the quantity to 0
@@ -13,6 +14,7 @@ function renderCard() {
     let html = cardList.map(cardTemplate).join("")
 
     library.innerHTML = html
+    createHeader()
 }
 
 export function addCardToLibrary(card) {

@@ -1,5 +1,6 @@
 import { deckTemplate } from "./templates.js";
 import { decks, addDeck, getDecksLocalStorage, setDecksList, saveCardsLocalStorage, saveDecksLocalStorage } from "./state.js"
+import { createHeader } from "./header.js";
 
 //TODO: when delete deck button is pressed, delete deck & stop propagation to deckbuilder page
 
@@ -11,6 +12,7 @@ function renderDecks() {
     deckBox.innerHTML = html
 
     renderDeleteBtn()
+    createHeader()
 
 }
 
