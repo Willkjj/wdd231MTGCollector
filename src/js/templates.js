@@ -36,7 +36,7 @@ export function deckTemplate(deck) {
     <article class="deck" id="${deck.id}">
         <a href="deckBuilder.html?id=${deck.id}">
             <div class="top-row">
-                <p class="format-marker">${deck.format}</p>
+                <p class="format-marker">${deck.format.toUpperCase()}</p>
                 <button class="delete-deck" data-action="delete">X</button>
             </div>
             <h2 class="deck-name">${deck.name}</h2>

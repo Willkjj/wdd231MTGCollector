@@ -104,7 +104,6 @@ function handleFormVerification() {
     let formatFound = validFormats.find((x) => ( x.toLowerCase() == format.toLowerCase().trim()))
 
 
-    console.log("verified: ", verified, "name: ", name, "Format: ", formatFound)
 
     if (name != "" && formatFound) { verified = true }
     else {
