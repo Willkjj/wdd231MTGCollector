@@ -36,10 +36,18 @@ function renderDeleteBtn() {
 }
 
 function addDeckToDecks() {
-    const name = document.querySelector("#name-input").value
-    const format = document.querySelector("#format-input").value
-    const description = document.querySelector("#description-input").value
+    let name = document.querySelector("#name-input").value
+    let format = document.querySelector("#format-input").value
+    let description = document.querySelector("#description-input").value
+
+    if (!handleFormVerification()) {
+        return
+    }
+
+
     const uuid = crypto.randomUUID()
+
+
 
     const newdeck = {
         id: uuid,
@@ -52,9 +60,67 @@ function addDeckToDecks() {
 
     }
 
-    if (name == "" && format == "" && description == "") { return }
-    addDeck(newdeck)
 
+    addDeck(newdeck)
+}
+
+function handleFormVerification() {
+    let name = document.querySelector("#name-input").value
+    let format = document.querySelector("#format-input").value
+    const errorBox = document.querySelector(".modal-error-box")
+
+    errorBox.innerHTML = ""
+
+    let verified = false
+    const validFormats = [
+        "Commander",
+        "Booster Draft",
+        "Pick-Two Draft",
+        "Standard",
+        "Pioneer",
+        "Modern",
+        "Sealed Deck",
+        "Alchemy",
+        "Historic",
+        "Timeless",
+        "Commander Limited",
+        "Pauper",
+        "Brawl",
+        "Conspiracy",
+        "Two-Headed Giant",
+        "Legacy",
+        "Vintage",
+        "Planechase",
+        "Archenemy",
+        "Archenemy Commander",
+        "Oathbreaker",
+        "Team Booster Draft",
+        "Team Sealed Deck",
+        "Freeform",
+        "Momir Basic",
+        "Commander 1v1"
+    ]
+
+    let formatFound = validFormats.find((x) => ( x.toLowerCase() == format.toLowerCase().trim()))
+
+
+    console.log("verified: ", verified, "name: ", name, "Format: ", formatFound)
+
+    if (name != "" && formatFound) { verified = true }
+    else {
+
+        if (name == "") { formError("Name cannot be blank!") }
+        if (!formatFound) { formError("Please choose a valid format, such as Standard") }
+
+    }
+    return verified
+}
+
+function formError(string) {
+    const errorBox = document.querySelector(".modal-error-box")
+    const html = `<p class="error-msg">Error: ${string}</p>`
+    
+    errorBox.innerHTML += html
 }
 
 function handleNewDeckBtnClick() {
@@ -79,6 +145,7 @@ function handleAcceptClick() {
     const modalFuzz = document.querySelector("#modal-fuzz")
 
     acceptBtn.addEventListener("click", () => {
+        if (!handleFormVerification()) { return }
         modal.classList.add("visually-hidden")
         modalFuzz.classList.add("visually-hidden")
         addDeckToDecks()
@@ -124,10 +191,12 @@ function clearModalInputs() {
     const nameInput = document.querySelector("#name-input")
     const formatInput = document.querySelector("#format-input")
     const descriptionInput = document.querySelector("#description-input")
+    const errorBox = document.querySelector(".modal-error-box") 
 
     nameInput.value = ""
     formatInput.value = ""
     descriptionInput.value = ""
+    errorBox.innerHTML = ""
 
 }
 
