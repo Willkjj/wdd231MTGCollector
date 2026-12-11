@@ -3,6 +3,7 @@ import { autocompleteResults, cardTemplate } from "./templates.js";
 
 import { cardList, decks, saveCardsLocalStorage, getCardsLocalStorage, addCard, setCardsList, getDecksLocalStorage, saveDecksLocalStorage } from "./state.js";
 import { createHeader } from "./header.js";
+import { hideToast } from "./toast.js";
 
 //TODO: when card quantity is 0 or less, remove it from the library. 
 //TODO: the delete button should set the quantity to 0
@@ -19,7 +20,7 @@ function renderCard() {
 
 export function addCardToLibrary(card) {
     addCard(card)
-
+    hideToast()
     renderCard()
     renderCardsAvailableCount()
 }
@@ -85,7 +86,6 @@ function renderAutoCompleteResultsClick() {
 
             resultsBox.value = ""
             document.querySelector("#add-cards-input").value = ""
-            console.log(document.querySelector("#add-cards-input").value)
 
             resultsBox.classList.add("hide")
     })
@@ -212,7 +212,6 @@ function renderCardsAvailableCount(){
         })
 
         deck.libraryCardCount = cardsAvailable
-        console.log(deck.id, deck.libraryCardCount)
         saveDecksLocalStorage()
 
     })

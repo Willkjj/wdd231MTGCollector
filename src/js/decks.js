@@ -1,6 +1,7 @@
 import { deckTemplate } from "./templates.js";
 import { decks, addDeck, getDecksLocalStorage, setDecksList, saveCardsLocalStorage, saveDecksLocalStorage } from "./state.js"
 import { createHeader } from "./header.js";
+import { hideToast } from "./toast.js";
 
 //TODO: when delete deck button is pressed, delete deck & stop propagation to deckbuilder page
 
@@ -64,6 +65,7 @@ function addDeckToDecks() {
 
 
     addDeck(newdeck)
+    hideToast()
 }
 
 function handleFormVerification() {

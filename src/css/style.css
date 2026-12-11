@@ -1,5 +1,6 @@
 @import "partials/variables.css";
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+@import "./partials/toast.css";
 
 * {
     padding: 0;

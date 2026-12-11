@@ -1,0 +1,26 @@
+#toast-msg-box {
+    position: absolute;
+    top: 0;
+    width: 100%;
+
+    div {
+        margin: 0 auto;
+        border: 2px solid var(--green);
+        background-color: #1d2b1e;
+        border-radius: 15px;
+        border-top: none;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        padding: 1%;
+        width: fit-content;
+        transition: transform 1s ease, opacity 1s ease;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    div.toastHide {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+
+}
