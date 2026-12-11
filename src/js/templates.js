@@ -1,6 +1,6 @@
 import { decks } from "./state.js"
 
-export function autocompleteResults(result){
+export function autocompleteResults(result) {
     return `
     <p>${result}</p>
     `
@@ -56,7 +56,7 @@ export function deckTemplate(deck) {
     `
 }
 
-export function cardInDeckTemplate(card){
+export function cardInDeckTemplate(card) {
     const img = card.image_uris?.grid ? card.image_uris.grid : card.card_faces[0].image_uris.grid
     return `            
     <article class="card" id="${card.id}">

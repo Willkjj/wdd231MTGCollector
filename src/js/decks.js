@@ -105,7 +105,7 @@ function handleFormVerification() {
         "Commander 1v1"
     ]
 
-    let formatFound = validFormats.find((x) => ( x.toLowerCase() == format.toLowerCase().trim()))
+    let formatFound = validFormats.find((x) => (x.toLowerCase() == format.toLowerCase().trim()))
 
 
 
@@ -122,7 +122,7 @@ function handleFormVerification() {
 function formError(string) {
     const errorBox = document.querySelector(".modal-error-box")
     const html = `<p class="error-msg">Error: ${string}</p>`
-    
+
     errorBox.innerHTML += html
 }
 
@@ -194,7 +194,7 @@ function clearModalInputs() {
     const nameInput = document.querySelector("#name-input")
     const formatInput = document.querySelector("#format-input")
     const descriptionInput = document.querySelector("#description-input")
-    const errorBox = document.querySelector(".modal-error-box") 
+    const errorBox = document.querySelector(".modal-error-box")
 
     nameInput.value = ""
     formatInput.value = ""

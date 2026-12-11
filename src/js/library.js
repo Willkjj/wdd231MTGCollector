@@ -25,7 +25,7 @@ export function addCardToLibrary(card) {
     renderCardsAvailableCount()
 }
 
-async function renderAddCard(){
+async function renderAddCard() {
     const button = document.querySelector("#add-cards-btn")
 
     button.addEventListener("click", async () => {
@@ -58,10 +58,10 @@ async function cardAutoComplete() {
 function renderAutoCompleteResults(input) {
 
     const resultsBox = document.querySelector("#dropdown-results")
-    const cards = input?.data?.slice(0,5) ?? []
+    const cards = input?.data?.slice(0, 5) ?? []
     resultsBox.replaceChildren()
 
-    if (cards.length === 0){
+    if (cards.length === 0) {
         resultsBox.classList.add("hide")
         return
     }
@@ -75,19 +75,19 @@ function renderAutoCompleteResults(input) {
 function renderAutoCompleteResultsClick() {
     const resultsBox = document.querySelector("#dropdown-results")
     resultsBox.addEventListener("click", async (e) => {
-            const result = e.target.closest("p")
-            
-            if (!result) { return }
+        const result = e.target.closest("p")
 
-            const query = result.textContent
-            const card = await searchCardFuzzy(query)
+        if (!result) { return }
 
-            addCardToLibrary(card)
+        const query = result.textContent
+        const card = await searchCardFuzzy(query)
 
-            resultsBox.value = ""
-            document.querySelector("#add-cards-input").value = ""
+        addCardToLibrary(card)
 
-            resultsBox.classList.add("hide")
+        resultsBox.value = ""
+        document.querySelector("#add-cards-input").value = ""
+
+        resultsBox.classList.add("hide")
     })
 }
 
@@ -98,46 +98,46 @@ function renderCardActions() {
     cardBox.addEventListener("click", (e) => {
         const button = e.target.closest("button")
         if (!button) { return }
-        
+
         const article = button.closest("article.card")
         const cardID = article.id
         const card = cardList.find((item) => item.id == cardID)
 
         if (!card) { return }
 
-        switch (button.dataset.action){
-            case "deck-add" :
+        switch (button.dataset.action) {
+            case "deck-add":
                 const select = article.querySelector(".deck-select")
 
                 select.hidden = !select.hidden
 
-                if (!select.hidden){
+                if (!select.hidden) {
                     select.focus()
                 }
 
 
                 return
-            case "add" :
-                card.quantity +=1
+            case "add":
+                card.quantity += 1
                 break
 
-            case "remove" :
+            case "remove":
                 card.quantity -= 1
 
-                if (card.quantity <= 0){
+                if (card.quantity <= 0) {
                     const newList = cardList.filter((item) => item.id != cardID)
                     setCardsList(newList)
                 }
-            
-        
+
+
                 break
-            case "delete" :
+            case "delete":
                 const newList = cardList.filter((item) => item.id != cardID)
                 setCardsList(newList)
-                
+
                 break
         }
-        
+
         renderCard()
         renderCardsAvailableCount()
         saveCardsLocalStorage()
@@ -148,22 +148,22 @@ function renderCardActions() {
 function renderDeckSelectDropdown() {
     const cardBox = document.querySelector(".card-box")
     cardBox.addEventListener("change", (event) => {
-    if (!event.target.matches(".deck-select")) return;
+        if (!event.target.matches(".deck-select")) return;
 
-    const select = event.target;
-    const article = select.closest("article.card");
-    const deckID = select.value;
-    const cardID = article.id;
+        const select = event.target;
+        const article = select.closest("article.card");
+        const deckID = select.value;
+        const cardID = article.id;
 
-    if (!deckID) return;
+        if (!deckID) return;
 
-    addCardToDeck(cardID, deckID);
-    saveDecksLocalStorage()
+        addCardToDeck(cardID, deckID);
+        saveDecksLocalStorage()
 
 
-    select.value = "";
-    select.hidden = true;
-});
+        select.value = "";
+        select.hidden = true;
+    });
 }
 
 function closeDeckDropDown() {
@@ -181,11 +181,11 @@ function handleClickOutsideDropDown(event) {
     }
 }
 
-function addCardToDeck(cardID, deckID){
+function addCardToDeck(cardID, deckID) {
     const deck = decks.find(deck => deck.id == deckID)
     const card = cardList.find(card => card.id == cardID)
 
-    let cardInDeck = deck.cards.find(deckCard => deckCard.id == card.id)    
+    let cardInDeck = deck.cards.find(deckCard => deckCard.id == card.id)
 
     if (cardInDeck) {
         cardInDeck.quantity++
@@ -198,15 +198,15 @@ function addCardToDeck(cardID, deckID){
     deck.cards.push(card)
 }
 
-function renderCardsAvailableCount(){
+function renderCardsAvailableCount() {
     decks.forEach(deck => {
 
         let cardsAvailable = 0
         deck.cards.forEach(deckCard => {
-                const cardInLibrary = cardList.find(card => card.id == deckCard.id)
-                if (cardInLibrary) {
-                    cardsAvailable += cardInLibrary.quantity
-                }
+            const cardInLibrary = cardList.find(card => card.id == deckCard.id)
+            if (cardInLibrary) {
+                cardsAvailable += cardInLibrary.quantity
+            }
             //check if deckcard is in library, if so,
             // take the quantity and add it to the cards availabile
         })
@@ -217,13 +217,13 @@ function renderCardsAvailableCount(){
     })
 }
 
-function renderFilter(){
+function renderFilter() {
     const filterBox = document.querySelector(".search-bar")
     filterBox.innerHTML = ""
 }
 
 
-function init(){
+function init() {
     getCardsLocalStorage()
     getDecksLocalStorage()
 
@@ -231,7 +231,7 @@ function init(){
     renderCard()
     cardAutoComplete()
     renderAutoCompleteResultsClick()
-    renderCardActions()   
+    renderCardActions()
     renderFilter()
     renderDeckSelectDropdown()
     document.addEventListener("click", handleClickOutsideDropDown)

@@ -42,9 +42,9 @@
             color: var(--text);
             font-size: 12px;
             margin: 5% 0%;
-            font-family: 'DM Sans',sans-serif;
+            font-family: 'DM Sans', sans-serif;
         }
-        
+
         .set-marker {
             color: #8c9a87;
             font-size: 10px;
@@ -55,7 +55,7 @@
             display: flex;
             justify-content: center;
             gap: 6px;
-            
+
             button {
                 padding: 6px 8px;
                 border: 1px solid #40523b;
@@ -74,7 +74,7 @@
             }
         }
     }
-    
+
     .card:hover .image-wrap {
         transform: translateY(-3px);
         border-color: #819d5d;
@@ -82,7 +82,7 @@
 }
 
 
-@media screen and (min-width: 600px){
+@media screen and (min-width: 600px) {
     .top-box {
         text-align: left;
     }

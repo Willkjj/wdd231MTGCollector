@@ -36,7 +36,7 @@ export function getDecksLocalStorage() {
         decks = []
     }
 }
-export function setDecksList(newList){
+export function setDecksList(newList) {
     decks = newList
 
 }
@@ -58,7 +58,7 @@ export function getCardsLocalStorage() {
         cardList = []
     }
 }
-export function setCardsList(newList){
+export function setCardsList(newList) {
     cardList = newList
 
 }

@@ -1,15 +1,15 @@
 import { decks, saveDecksLocalStorage } from "./state.js"
 import { cardInDeckTemplate } from "./templates.js"
 
-function getParam(param)  {
+function getParam(param) {
     const paramString = window.location.search
     const params = new URLSearchParams(paramString)
     return params.get(param)
 }
 
-function renderDeck(){
+function renderDeck() {
     const uuid = getParam("id")
-    const deck = decks.find((deck) => deck.id == uuid )
+    const deck = decks.find((deck) => deck.id == uuid)
     renderDeckName(deck)
     renderCards(deck)
     renderCardActions(deck)
@@ -21,7 +21,7 @@ function renderDeckName(deck) {
 
     h2.textContent = deck.name
 }
-function renderCards(deck){
+function renderCards(deck) {
     const cardBox = document.querySelector("#card-box")
     const cards = deck.cards
 
@@ -38,20 +38,20 @@ function renderCardActions(deck) {
     cardBox.addEventListener("click", (e) => {
         const button = e.target.closest("button")
         if (!button) { return }
-        
+
         const article = button.closest("article.card")
         const cardID = article.id
-        const card = deck.cards.find(item => item.id == cardID )
+        const card = deck.cards.find(item => item.id == cardID)
 
         if (!card) { return }
 
-        switch (button.dataset.action){
-            case "add" :
+        switch (button.dataset.action) {
+            case "add":
                 card.quantity++
                 deck.cardCount++
                 break
 
-            case "remove" :
+            case "remove":
                 card.quantity--
                 deck.cardCount--
 
@@ -61,24 +61,24 @@ function renderCardActions(deck) {
                         (item) => item.id !== cardID
                     );
                 }
-            
-        
+
+
                 break
-            case "delete" :
+            case "delete":
                 deck.cardCount -= card.quantity
                 deck.cards = deck.cards.filter(
                     (item) => item.id !== cardID
-                );                
+                );
                 break
         }
-        
+
         renderCards(deck)
         saveDecksLocalStorage()
 
     })
 }
 
-function init(){
+function init() {
     renderDeck()
 }
 

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="css/discover.css">
     <script type="module" src="js/main.js" defer> </script>
 </head>
+
 <body>
     <aside class="sidebar">
     </aside>
@@ -16,7 +18,8 @@
             <div class="hero-copy">
                 <p class="eyebrow"><span class="eyebrow-line"></span> THE MULTIVERSE, ORGANIZED</p>
                 <h1>Your collection.<br><em>Your next legend.</em></h1>
-                <p class="hero-description">Find any printed card, track what you own, and turn your collection into something legendary.</p>
+                <p class="hero-description">Find any printed card, track what you own, and turn your collection into
+                    something legendary.</p>
                 <div class="hero-stats" aria-label="Collection overview">
                     <div>
                         <strong id="hero-card-count">0</strong>
@@ -52,7 +55,8 @@
             <form id="search-form" class="search-bar">
                 <label class="visually-hidden" for="card-query">Search all Magic cards</label>
                 <span class="search-icon" aria-hidden="true">⌕</span>
-                <input id="card-query" name="q" type="search" placeholder="Search by card name, type, set, or rules text…" autocomplete="off">
+                <input id="card-query" name="q" type="search"
+                    placeholder="Search by card name, type, set, or rules text…" autocomplete="off">
                 <button type="submit">Search cards <span aria-hidden="true">↗</span></button>
             </form>
             <div class="filter-row">
@@ -90,7 +94,8 @@
                 </label>
                 <span class="filter-hint">Search powered by Scryfall</span>
             </div>
-            <p id="search-message" class="message" role="status">Search the card database to find your next favorite.</p>
+            <p id="search-message" class="message" role="status">Search the card database to find your next favorite.
+            </p>
             <div id="search-results" class="card-grid" aria-live="polite"></div>
         </section>
 
@@ -100,4 +105,5 @@
         </footer>
     </main>
 </body>
+
 </html>

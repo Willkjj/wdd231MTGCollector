@@ -1,6 +1,6 @@
 const baseUrl = "https://api.scryfall.com/cards/"
 
-export async function getJson(url){
+export async function getJson(url) {
   const options = {
     method: "GET",
   }
@@ -14,10 +14,10 @@ export async function getJson(url){
   return data
 }
 
-export async function getRandom(){
-    const card = await getJson("random")
-    
-    return card
+export async function getRandom() {
+  const card = await getJson("random")
+
+  return card
 }
 
 

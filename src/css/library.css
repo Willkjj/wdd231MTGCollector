@@ -15,21 +15,23 @@
 
     h1 {
         color: var(--text);
-        font-family: 'Playfair Display',serif;
+        font-family: 'Playfair Display', serif;
 
     }
+
     p {
         color: #aab6a7;
         font-size: 11px;
     }
-    #search-div{
+
+    #search-div {
         display: flex;
         flex-direction: row;
         align-items: flex-start;
         justify-content: center;
         width: min(100%, 560px);
         gap: 10px;
-        
+
     }
 
     input {
@@ -58,7 +60,7 @@
         border-bottom-right-radius: 10px;
         border-bottom-left-radius: 10px;
 
-        p{ 
+        p {
             font-size: 14px;
             padding: 5px 0px 5px 5px;
             border-bottom: 1px solid #354333;
@@ -91,6 +93,7 @@
         color: #182116;
         transition: transform .18s, background-color .18s;
     }
+
     button:hover {
         background: #c9e99b;
 
@@ -112,9 +115,9 @@
         color: var(--text);
         padding: 0% 3%;
         border-radius: 8px;
-        
+
     }
-    
+
     select {
         flex: 1;
         border: 1px solid #354333;
@@ -157,9 +160,9 @@
             color: var(--text);
             font-size: 12px;
             margin: 5% 0%;
-            font-family: 'DM Sans',sans-serif;
+            font-family: 'DM Sans', sans-serif;
         }
-        
+
         .set-marker {
             color: #8c9a87;
             font-size: 10px;
@@ -170,7 +173,7 @@
             display: flex;
             justify-content: center;
             gap: 6px;
-            
+
             button {
                 padding: 6px 8px;
                 border: 1px solid #40523b;
@@ -189,7 +192,7 @@
             }
         }
     }
-    
+
     .card:hover .image-wrap {
         transform: translateY(-3px);
         border-color: #819d5d;
@@ -212,17 +215,18 @@
     }
 }
 
-@media screen and (min-width: 600px){
+@media screen and (min-width: 600px) {
     .top-box {
         flex-direction: row;
         align-items: flex-start;
-        
+
     }
+
     .search-bar {
         flex-wrap: nowrap;
         height: 40px;
         align-items: center;
-        
+
 
         select {
             height: 100%;

@@ -110,12 +110,12 @@ body {
     position: relative;
 }
 
-.workspace-menu > summary {
+.workspace-menu>summary {
     display: none;
     list-style: none;
 }
 
-.workspace-menu > summary::-webkit-details-marker {
+.workspace-menu>summary::-webkit-details-marker {
     display: none;
 }
 
@@ -146,7 +146,7 @@ body {
     transition: .2s;
 }
 
-.nav-item > span {
+.nav-item>span {
     font-size: 22px;
     width: 20px;
     text-align: center;
@@ -249,7 +249,7 @@ body {
         display: none;
     }
 
-    .workspace-menu > summary {
+    .workspace-menu>summary {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -284,7 +284,7 @@ body {
         font-size: 12px;
     }
 
-    .nav-item > span {
+    .nav-item>span {
         font-size: 17px;
         width: auto;
     }

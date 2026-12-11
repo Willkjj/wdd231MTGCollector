@@ -141,6 +141,7 @@
 }
 
 @keyframes sigil-glow {
+
     0%,
     100% {
         text-shadow: 0 0 24px #d9bd7838;
@@ -384,6 +385,7 @@ footer span:first-child {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .ring-one,
     .ring-two,
     .art-sigil {
