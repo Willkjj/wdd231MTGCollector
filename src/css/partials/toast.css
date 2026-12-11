@@ -2,7 +2,7 @@
     position: absolute;
     top: 0;
     width: 100%;
-
+    zindex: 9999;
     div {
         margin: 0 auto;
         border: 2px solid var(--green);
